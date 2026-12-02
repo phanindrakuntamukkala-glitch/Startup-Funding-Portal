@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | StartupFund</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            Startup<span>Fund</span>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}" class="active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('schemes') }}">
+                <span>◈</span> Government Schemes
+            </a>
+
+            <a href="{{ url_for('applications') }}">
+                <span>▤</span> My Applications
+            </a>
+
+            <a href="{{ url_for('startup_profile') }}">
+                <span>♙</span> Startup Profile
+            </a>
+
+            <a href="{{ url_for('recommendations') }}">
+                <span>✦</span> AI Recommendations
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}">
+                <span>↪</span> Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- TOPBAR -->
+        <header class="dashboard-topbar">
+
+            <div>
+                <h2>Dashboard</h2>
+                <p>Welcome to your startup funding workspace.</p>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar">
+                    {{ user.name[0]|upper }}
+                </div>
+
+                <div>
+                    <strong>{{ user.name }}</strong>
+                    <small>Startup Founder</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME -->
+        <section class="dashboard-welcome">
+
+            <div>
+                <span class="welcome-tag">STARTUP FUNDING PORTAL</span>
+
+                <h1>Hello, {{ user.name }}!</h1>
+
+                <p>
+                    Discover funding opportunities,
+                    manage applications and grow your startup.
+                </p>
+
+                <a href="{{ url_for('schemes') }}"
+                   class="welcome-button">
+                    Explore Funding Schemes →
+                </a>
+            </div>
+
+            <div class="welcome-illustration">
+                <div class="illustration-circle">🚀</div>
+                <h3>Build. Fund. Grow.</h3>
+                <p>Your startup journey starts here.</p>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="dashboard-stats">
+
+            <div class="overview-card">
+                <div class="overview-icon purple">◈</div>
+                <p>Total Government Schemes</p>
+                <h2>{{ total_schemes }}</h2>
+                <small>Available in the portal</small>
+            </div>
+
+            <div class="overview-card">
+                <div class="overview-icon blue">▤</div>
+                <p>My Applications</p>
+                <h2>{{ applications|length }}</h2>
+                <small>Applications tracked</small>
+            </div>
+
+            <div class="overview-card">
+                <div class="overview-icon green">✦</div>
+                <p>Account Status</p>
+                <h2>Active</h2>
+                <small>Your account is active</small>
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Explore Features</h2>
+                    <p>Everything you need to manage your startup.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-feature-grid">
+
+                <div class="dashboard-feature">
+                    <div class="feature-icon purple">◈</div>
+                    <h3>Government Schemes</h3>
+                    <p>
+                        Explore available government grants,
+                        funding programmes and startup support.
+                    </p>
+
+                    <a href="{{ url_for('schemes') }}">
+                        Explore Schemes →
+                    </a>
+                </div>
+
+                <div class="dashboard-feature">
+                    <div class="feature-icon blue">▤</div>
+                    <h3>Application Tracker</h3>
+                    <p>
+                        View and track your submitted
+                        funding applications.
+                    </p>
+
+                    <a href="{{ url_for('applications') }}">
+                        Track Applications →
+                    </a>
+                </div>
+
+                <div class="dashboard-feature">
+                    <div class="feature-icon orange">♙</div>
+                    <h3>Startup Profile</h3>
+                    <p>
+                        Update your startup details,
+                        industry and funding requirements.
+                    </p>
+
+                    <a href="{{ url_for('startup_profile') }}">
+                        Manage Profile →
+                    </a>
+                </div>
+
+                <div class="dashboard-feature">
+                    <div class="feature-icon green">✦</div>
+                    <h3>AI Recommendations</h3>
+                    <p>
+                        Discover funding schemes matching
+                        your startup industry.
+                    </p>
+
+                    <a href="{{ url_for('recommendations') }}">
+                        Get Recommendations →
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT APPLICATIONS -->
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Applications</h2>
+                    <p>Your latest funding application records.</p>
+                </div>
+
+                <a href="{{ url_for('applications') }}"
+                   class="view-all">
+                    View All →
+                </a>
+            </div>
+
+            <div class="recent-applications">
+
+                {% if applications %}
+
+                    {% for application in applications[-5:]|reverse %}
+
+                    <div class="recent-application-row">
+
+                        <div class="recent-icon">📄</div>
+
+                        <div class="recent-details">
+                            <strong>
+                                {{ application.scheme.title }}
+                            </strong>
+
+                            <small>
+                                Application ID: {{ application.id }}
+                            </small>
+                        </div>
+
+                        <span class="application-badge">
+                            {{ application.status|default('Submitted', true) }}
+                        </span>
+
+                    </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty-applications">
+                        <div>📂</div>
+                        <h3>No Applications Yet</h3>
+                        <p>
+                            You haven't added any funding schemes
+                            to your application tracker.
+                        </p>
+
+                        <a href="{{ url_for('schemes') }}">
+                            Explore Schemes →
+                        </a>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            © 2026 StartupFund. All rights reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

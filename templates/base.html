@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Profile | Startup Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('schemes') }}">Government Schemes</a>
+    <a href="{{ url_for('applications') }}">My Applications</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+</nav>
+
+<section class="profile-container">
+    <h1>Startup Profile</h1>
+    <p>Enter your startup details to help us find potentially relevant funding schemes.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash-message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" class="profile-form">
+        <label>Startup Name *</label>
+        <input type="text" name="startup_name"
+               value="{{ startup.startup_name if startup else '' }}" required>
+
+        <label>Industry *</label>
+        <select name="industry" required>
+            {% set selected_industry = startup.industry if startup else '' %}
+            <option value="">Select Industry</option>
+            {% for item in ['Agriculture', 'Technology', 'Healthcare', 'Education', 'Manufacturing', 'Food Processing', 'Retail', 'Other'] %}
+                <option value="{{ item }}" {% if selected_industry == item %}selected{% endif %}>
+                    {{ item }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Startup Stage *</label>
+        {% set selected_stage = startup.stage if startup else '' %}
+        <select name="stage" required>
+            <option value="">Select Stage</option>
+            {% for item in ['Idea', 'Validation', 'Early Stage', 'Growth'] %}
+                <option value="{{ item }}" {% if selected_stage == item %}selected{% endif %}>
+                    {{ item }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Location</label>
+        <input type="text" name="location"
+               value="{{ startup.location if startup else '' }}"
+               placeholder="e.g. Hyderabad">
+
+        <label>Funding Required (₹)</label>
+        <input type="number" name="funding_required" min="0" step="0.01"
+               value="{{ startup.funding_required if startup else 0 }}">
+
+        <label>Team Size</label>
+        <input type="number" name="team_size" min="1"
+               value="{{ startup.team_size if startup else 1 }}">
+
+        <label>Startup Description</label>
+        <textarea name="description" rows="5"
+                  placeholder="Describe your startup idea...">{{ startup.description if startup else '' }}</textarea>
+
+        <button type="submit">Save Startup Profile</button>
+    </form>
+</section>
+
+</body>
+</html>

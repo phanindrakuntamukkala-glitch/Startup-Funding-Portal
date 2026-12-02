@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Schemes | StartupFund</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Startup<span>Fund</span></div>
+    <div class="nav-links">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('schemes') }}">Schemes</a>
+        <a href="{{ url_for('applications') }}">Applications</a>
+        <a href="{{ url_for('logout') }}" class="nav-btn">Logout</a>
+    </div>
+</nav>
+
+<section class="schemes-container">
+
+    <div class="schemes-heading">
+        <span class="tag">FUNDING OPPORTUNITIES</span>
+        <h1>Government Funding Schemes</h1>
+        <p>Discover financial assistance programs for your startup.</p>
+    </div>
+
+    <form method="GET" action="{{ url_for('schemes') }}" class="filter-form">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search government schemes..."
+            value="{{ request.args.get('search', '') }}"
+        >
+
+        <select name="sector">
+            <option value="">All Sectors</option>
+            {% for item in sectors %}
+                <option value="{{ item }}"
+                    {% if request.args.get('sector') == item %}selected{% endif %}>
+                    {{ item }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="primary-btn">Search</button>
+    </form>
+
+    <div class="scheme-count">
+        Showing {{ schemes|length }} funding opportunities
+    </div>
+
+    <div class="scheme-grid">
+
+        {% for scheme in schemes %}
+        <div class="scheme-card">
+
+            <div class="scheme-icon">₹</div>
+
+            <span class="scheme-category">{{ scheme.sector }}</span>
+
+            <h2>{{ scheme.title }}</h2>
+
+            <p>{{ scheme.description }}</p>
+
+            <div class="scheme-info">
+                <span>Funding Type</span>
+                <strong>{{ scheme.funding_type }}</strong>
+            </div>
+
+            <div class="scheme-info">
+                <span>Maximum Amount (listed)</span>
+                <strong>₹{{ "{:,.0f}".format(scheme.max_funding or 0) }}</strong>
+            </div>
+
+            <a href="{{ url_for('scheme_detail', scheme_id=scheme.id) }}"
+               class="scheme-button">
+                View Details →
+            </a>
+
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h2>No schemes found</h2>
+            <p>Try changing your search or sector filter.</p>
+            <a href="{{ url_for('schemes') }}">Clear Filters</a>
+        </div>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 StartupFund | Startup Funding Portal</p>
+</footer>
+
+</body>
+</html>

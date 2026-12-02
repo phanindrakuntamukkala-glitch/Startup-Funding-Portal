@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Funding Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Startup<span>Fund</span></div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}" class="nav-btn">Get Started</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="tag">YOUR STARTUP JOURNEY STARTS HERE</span>
+
+        <h1>Discover the Right Funding for Your <span>Startup</span></h1>
+
+        <p>
+            Find government schemes, financial assistance,
+            startup grants and business opportunities
+            through one simple platform.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{{ url_for('register') }}" class="primary-btn">
+                Get Started
+            </a>
+
+            <a href="#features" class="secondary-btn">
+                Explore Features
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <div class="image-card">
+            <h3>Startup Opportunities</h3>
+            <div class="stat">Government Funding</div>
+            <div class="stat">Business Loans</div>
+            <div class="stat">Startup Grants</div>
+            <div class="stat">AI Recommendations</div>
+        </div>
+    </div>
+</section>
+
+<section class="features" id="features">
+    <h2>Everything Your Startup Needs</h2>
+    <p>Explore funding opportunities with smart tools.</p>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>Government Schemes</h3>
+            <p>Explore available government funding programs.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Eligibility Checker</h3>
+            <p>Understand whether your startup meets scheme criteria.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Smart Recommendations</h3>
+            <p>Discover schemes relevant to your startup profile.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Application Tracking</h3>
+            <p>Keep your funding opportunities organized.</p>
+        </div>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2>About StartupFund</h2>
+    <p>
+        StartupFund is designed to connect entrepreneurs with
+        government funding opportunities and startup support programs.
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 StartupFund | Startup Funding and Government Scheme Portal</p>
+</footer>
+
+</body>
+</html>

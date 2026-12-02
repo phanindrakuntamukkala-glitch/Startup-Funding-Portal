@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications | StartupFund</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Startup<span>Fund</span></div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('schemes') }}">Schemes</a>
+        <a href="{{ url_for('applications') }}">Applications</a>
+        <a href="{{ url_for('logout') }}" class="nav-btn">Logout</a>
+    </div>
+</nav>
+
+<section class="schemes-container">
+
+    <div class="schemes-heading">
+        <span class="tag">YOUR FUNDING JOURNEY</span>
+        <h1>My Applications</h1>
+        <p>Track the government schemes you are interested in.</p>
+    </div>
+
+    <div class="application-list">
+
+        {% for item in applications %}
+
+        <div class="application-card">
+            <div>
+                <h2>{{ item.scheme.title }}</h2>
+                <p>{{ item.scheme.description }}</p>
+
+                <span class="application-status">
+                    {{ item.status }}
+                </span>
+
+                <p class="application-date">
+                    Added on: {{ item.applied_at.strftime('%d-%m-%Y') }}
+                </p>
+            </div>
+
+            <a href="{{ url_for('scheme_detail', scheme_id=item.scheme.id) }}"
+               class="scheme-button">
+                View Scheme
+            </a>
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+            <h2>No Applications Yet</h2>
+            <p>You haven't added any funding schemes to your tracker.</p>
+            <a href="{{ url_for('schemes') }}" class="scheme-button">
+                Explore Government Schemes
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 StartupFund | Startup Funding Portal</p>
+</footer>
+
+</body>
+</html>
